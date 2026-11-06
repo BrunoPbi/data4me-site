@@ -1,0 +1,133 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Case Bolos da Rosi — Desenvolvimento front-end, avaliações em tempo real com Supabase e automação para WhatsApp pela Data4me.">
+  <title>Case: Bolos da Rosi — Data4me</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta name="color-scheme" content="dark">
+  <style>
+    :root{--bg:#07111f;--panel:#0b1728;--text:#f4f7fb;--muted:#a7b4c6;--line:#1c2c42;--blue:#2675ff;--cyan:#27d7ee;--white:#fff;--radius:22px;--max:1080px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.07)}.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.06em;font-size:1.35rem}.brand span{color:var(--cyan);letter-spacing:-.09em;margin-inline:-.025em}.cube{width:35px;height:35px;flex:none;overflow:visible}.nav{display:flex;align-items:center;gap:27px;font-size:.9rem;color:var(--muted)}.nav a:hover,.text-link:hover{color:var(--cyan)}.nav .nav-cta{border:1px solid #30435c;border-radius:999px;padding:9px 15px;color:var(--text)}
+    
+    .case-header{padding:80px 0 40px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:15px}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 15px #27d7ee80}
+    h1{font-size:clamp(2.5rem,5vw,4.2rem);line-height:1.05;letter-spacing:-.065em;margin:0 0 20px}
+    .case-intro{color:var(--muted);font-size:1.15rem;max-width:700px;margin-bottom:30px}
+    
+    .back-link{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-size:.9rem;font-weight:600;margin-bottom:20px}
+    .back-link:hover{text-decoration:underline}
+
+    .section{padding:50px 0;border-top:1px solid rgba(255,255,255,.07)}
+    h2{font-size:1.8rem;letter-spacing:-.04em;margin-bottom:20px;color:var(--white)}
+    p{color:var(--muted);margin-bottom:15px}
+
+    .feature-showcase{display:grid;grid-template-columns:1fr;gap:40px;margin-top:30px}
+    .feature-card{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#0b1728,#081321);overflow:hidden;padding:30px}
+    .feature-content h3{font-size:1.3rem;color:var(--cyan);margin-top:0;margin-bottom:10px}
+    .feature-content p{font-size:0.95rem;margin-bottom:20px;color:var(--muted)}
+    
+    .feature-image-container{width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#07111f;margin-top:15px}
+    .feature-image-container img{width:100%;height:auto;display:block}
+
+    .tech-list{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+    .tech-tag{background:#1c2c42;color:var(--cyan);padding:6px 14px;border-radius:999px;font-size:0.82rem;font-weight:600}
+
+    .cta-box{border:1px solid var(--line);border-radius:var(--radius);background:#0a1626;padding:40px;text-align:center;margin:60px 0}
+    .cta-box h2{margin-top:0}
+    .cta-box p{max-width:500px;margin:0 auto 25px}
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:10px;border-radius:999px;padding:13px 24px;font-weight:700;font-size:.92rem;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s;background:var(--cyan);color:#03121c}
+    .btn:hover{transform:translateY(-2px)}
+
+    .footer{padding:25px 0 35px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;gap:15px;color:#8294aa;font-size:.82rem}
+    .footer strong{color:var(--text)}
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="../index.html" aria-label="Data4me, início">
+      <svg class="cube" viewBox="0 0 300 290" aria-hidden="true"><g><polygon points="150.00,20.00 186.67,41.00 150.00,62.00 113.33,41.00" fill="#f8fbff" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="113.33,41.00 150.00,62.00 113.33,83.00 76.66,62.00" fill="#e7effb" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="76.66,62.00 113.33,83.00 76.66,104.00 39.99,83.00" fill="#ffffff" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="186.67,41.00 223.34,62.00 186.67,83.00 150.00,62.00" fill="#e7effb" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="150.00,62.00 186.67,83.00 150.00,104.00 113.33,83.00" fill="#ffffff" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="113.33,83.00 150.00,104.00 113.33,125.00 76.66,104.00" fill="#f8fbff" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="223.34,62.00 260.01,83.00 223.34,104.00 186.67,83.00" fill="#ffffff" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="186.67,83.00 223.34,104.00 186.67,125.00 150.00,104.00" fill="#f8fbff" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="150.00,104.00 186.67,125.00 150.00,146.00 113.33,125.00" fill="#e7effb" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="40.00,83.00 76.67,104.00 76.67,146.00 40.00,125.00" fill="#287cff" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="40.00,125.00 76.67,146.00 76.67,188.00 40.00,167.00" fill="#1266f5" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="40.00,167.00 76.67,188.00 76.67,230.00 40.00,209.00" fill="#0755dc" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="76.67,104.00 113.33,125.00 113.33,167.00 76.67,146.00" fill="#1266f5" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="76.67,146.00 113.33,167.00 113.33,209.00 76.67,188.00" fill="#0755dc" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="76.67,188.00 113.33,209.00 113.33,251.00 76.67,230.00" fill="#287cff" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="113.33,125.00 150.00,146.00 150.00,188.00 113.33,167.00" fill="#0755dc" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="113.33,167.00 150.00,188.00 150.00,230.00 113.33,209.00" fill="#287cff" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="113.33,209.00 150.00,230.00 150.00,272.00 113.33,251.00" fill="#1266f5" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="150.00,146.00 186.67,125.00 186.67,167.00 150.00,188.00" fill="#27d8ed" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="150.00,188.00 186.67,167.00 186.67,209.00 150.00,230.00" fill="#11bde4" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="150.00,230.00 186.67,209.00 186.67,251.00 150.00,272.00" fill="#08a8d4" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="186.67,125.00 223.33,104.00 223.33,146.00 186.67,167.00" fill="#11bde4" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="186.67,167.00 223.33,146.00 223.33,188.00 186.67,209.00" fill="#08a8d4" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="186.67,209.00 223.33,188.00 223.33,230.00 186.67,251.00" fill="#27d8ed" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="223.33,104.00 260.00,83.00 260.00,125.00 223.33,146.00" fill="#08a8d4" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="223.33,146.00 260.00,125.00 260.00,167.00 223.33,188.00" fill="#27d8ed" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/><polygon points="223.33,188.00 260.00,167.00 260.00,209.00 223.33,230.00" fill="#11bde4" stroke="#07111f" stroke-width="2.4" stroke-linejoin="round"/></g></svg>
+      Data<span>4</span>me
+    </a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="../index.html#solucoes">Soluções</a>
+      <a href="../portfolio.html">Portfólio</a>
+      <a class="nav-cta" href="../index.html#contato">Vamos conversar ↗</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="case-header">
+      <a class="back-link" href="../portfolio.html">← Voltar para o portfólio</a>
+      <div class="eyebrow"><span class="dot"></span> Estudo de Caso · Confeitaria Artesanal</div>
+      <h1>Bolos da Rosi</h1>
+      <p class="case-intro">Solução digital completa focada em experiência do cliente, navegação interativa, sistema de avaliações em nuvem e automação de pedidos.</p>
+    </div>
+
+    <section class="section">
+      <h2>Destaques e Funcionalidades do Projeto</h2>
+      <p>Veja abaixo as três principais entregas que transformaram a operação e o relacionamento digital da marca com seus compradores:</p>
+      
+      <div class="feature-showcase">
+        <!-- 1. Navegação Minimalista e Interativa -->
+        <div class="feature-card">
+          <div class="feature-content">
+            <h3>1. Navegação Minimalista & Interativa</h3>
+            <p>Desenvolvimento de uma interface limpa onde os clientes podem alternar facilmente entre abas (Início, Nossos Bolos, Bolos Simples, Bolos de Pote, Sobre e Contato) com total fluidez e design responsivo.</p>
+          </div>
+          <div class="feature-image-container">
+            <img src="../assets/bolos-rosi-home.png" alt="Tela inicial e abas de navegação do site Bolos da Rosi">
+          </div>
+        </div>
+
+        <!-- 2. Sistema de Avaliações em Tempo Real (Supabase) -->
+        <div class="feature-card">
+          <div class="feature-content">
+            <h3>2. Sistema de Avaliações em Nuvem (Supabase)</h3>
+            <p>Implementação de um painel interativo de notas 5 estrelas e depoimentos integrado ao banco de dados Supabase. Permite moderação automatizada e exibição em tempo real das experiências dos clientes.</p>
+          </div>
+          <div class="feature-image-container">
+            <img src="../assets/bolos-rosi-avaliacoes.png" alt="Módulo de avaliações e comentários com notas 5 estrelas">
+          </div>
+        </div>
+
+        <!-- 3. Automação de Pedidos via WhatsApp -->
+        <div class="feature-card">
+          <div class="feature-content">
+            <h3>3. Automação de Atendimento para o WhatsApp</h3>
+            <p>Fluxo comercial direto: o cliente clica no botão de pedido e é redirecionado automaticamente para o WhatsApp com uma mensagem preenchida, agilizando a combinação de sabores, tamanhos e prazos.</p>
+          </div>
+          <div class="feature-image-container">
+            <img src="../assets/bolos-rosi-whatsapp.png" alt="Seção de contato rápido e integração com o WhatsApp">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Tecnologias Utilizadas</h2>
+      <div class="tech-list">
+        <span class="tech-tag">HTML5 / CSS3 / JavaScript</span>
+        <span class="tech-tag">Supabase (Banco de Dados em Nuvem)</span>
+        <span class="tech-tag">Automação de Links / WhatsApp API</span>
+        <span class="tech-tag">Design Responsivo</span>
+      </div>
+    </section>
+
+    <div class="cta-box">
+      <h2>Precisa de uma solução automatizada para o seu negócio?</h2>
+      <p>Simplifique o atendimento e modernize a sua presença digital. Vamos conversar sobre o seu projeto?</p>
+      <a class="btn" href="../index.html#contato">Entrar em contato ↗</a>
+    </div>
+  </main>
+
+  <footer class="wrap footer">
+    <div><strong>Data4me</strong> · Dados que impulsionam seu negócio.</div>
+    <div>Dados & tecnologia para simplificar o trabalho.</div>
+    <div>© <span id="ano">2026</span> Data4me</div>
+  </footer>
+</body>
+</html>
