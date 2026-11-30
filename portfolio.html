@@ -19,13 +19,26 @@
     .portfolio-intro{color:var(--muted);font-size:1.15rem;max-width:700px;margin-bottom:30px}
 
     .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;padding:20px 0 60px}
-    .project-card{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#0b1728,#081321);padding:30px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s,border-color .2s}
-    .project-card:hover{transform:translateY(-3px);border-color:var(--cyan)}
-    .project-tag{display:inline-block;background:#1c2c42;color:var(--cyan);padding:5px 12px;border-radius:999px;font-size:0.78rem;font-weight:600;margin-bottom:15px;width:fit-content}
-    .project-card h3{font-size:1.3rem;margin:0 0 10px;color:var(--white)}
-    .project-card p{color:var(--muted);font-size:0.95rem;margin:0 0 20px}
-    .project-link{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-weight:600;font-size:0.9rem}
+    .spotlight-card{--spot-x:50%;--spot-y:50%;--spot-opacity:0;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,var(--panel),#081321);padding:30px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s ease,border-color .2s ease}
+    .spotlight-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(480px circle at var(--spot-x) var(--spot-y),rgba(39,215,238,.16),rgba(38,117,255,.08) 45%,transparent 75%);opacity:var(--spot-opacity);transition:opacity .2s ease;z-index:0}
+    .spotlight-card:hover{transform:translateY(-3px);border-color:var(--cyan)}
+    .spotlight-card-body,.spotlight-card-footer{position:relative;z-index:1}
+    .spotlight-card-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+    .project-tag{display:inline-block;background:var(--line);color:var(--cyan);padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:600}
+    .spotlight-metric{display:inline-flex;align-items:center;gap:6px;background:rgba(38,117,255,.14);border:1px solid rgba(39,215,238,.3);color:var(--text);padding:4px 11px;border-radius:999px;font-size:.76rem;font-weight:650}
+    .spotlight-metric::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+    .spotlight-title{font-size:1.35rem;margin:0 0 10px;color:var(--text);letter-spacing:-.02em}
+    .spotlight-summary{color:var(--muted);font-size:.95rem;margin:0 0 20px}
+    .spotlight-stack{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 24px}
+    .spotlight-stack-item{background:rgba(28,44,66,.65);border:1px solid var(--line);color:var(--muted);padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:600}
+    .project-link{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-weight:600;font-size:.9rem}
     .project-link:hover{text-decoration:underline}
+
+    @media(prefers-reduced-motion:reduce){
+      .spotlight-card,.btn{transition:none}
+      .spotlight-card:hover,.btn:hover{transform:none}
+      .spotlight-card::before{display:none}
+    }
 
     .cta-section{border:1px solid var(--line);border-radius:var(--radius);background:#0a1626;padding:40px;text-align:center;margin:40px 0 80px}
     .cta-section h2{margin-top:0;font-size:1.8rem;color:var(--white)}
@@ -60,14 +73,25 @@
     </div>
 
     <!-- Grid de Projetos -->
-    <section class="projects-grid">
-      <article class="project-card">
-        <div>
-          <span class="project-tag">Front-end & Organização</span>
-          <h3>Bolos da Rosi</h3>
-          <p>Desenvolvimento de interface web, estruturação do fluxo de atendimento comercial e criação de base de vendas para confeitaria artesanal.</p>
+    <section class="projects-grid" id="projects-grid">
+      <article class="project-card spotlight-card" data-spotlight-card>
+        <div class="spotlight-card-body">
+          <div class="spotlight-card-meta">
+            <span class="project-tag">Front-end &amp; Organização</span>
+            <span class="spotlight-metric" data-field="metric">3 entregas integradas · Avaliações em tempo real</span>
+          </div>
+          <h3 class="spotlight-title" data-field="title">Bolos da Rosi</h3>
+          <p class="spotlight-summary" data-field="summary">Desenvolvimento de interface web responsiva, sistema de avaliações em nuvem com Supabase e automação do fluxo de pedidos via WhatsApp para confeitaria artesanal.</p>
+          <ul class="spotlight-stack" data-field="stack" aria-label="Tecnologias utilizadas">
+            <li class="spotlight-stack-item">HTML5 / CSS3 / JS</li>
+            <li class="spotlight-stack-item">Supabase</li>
+            <li class="spotlight-stack-item">WhatsApp API</li>
+            <li class="spotlight-stack-item">Design Responsivo</li>
+          </ul>
         </div>
-        <a class="project-link" href="cases/bolos-da-rosi.html">Ver estudo de caso completo →</a>
+        <div class="spotlight-card-footer">
+          <a class="project-link" href="cases/bolos-da-rosi.html">Ver estudo de caso completo →</a>
+        </div>
       </article>
     </section>
 
@@ -86,6 +110,29 @@
   </footer>
   <script>
     document.getElementById('ano').textContent = new Date().getFullYear();
+
+    function initData4MeSpotlightCards() {
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const cards = document.querySelectorAll('.projects-grid [data-spotlight-card]');
+
+      cards.forEach((card) => {
+        card.addEventListener('pointermove', (event) => {
+          if (reducedMotionQuery.matches) return;
+          const rect = card.getBoundingClientRect();
+          const x = event.clientX - rect.left;
+          const y = event.clientY - rect.top;
+          card.style.setProperty('--spot-x', `${x}px`);
+          card.style.setProperty('--spot-y', `${y}px`);
+          card.style.setProperty('--spot-opacity', '1');
+        });
+
+        card.addEventListener('pointerleave', () => {
+          card.style.setProperty('--spot-opacity', '0');
+        });
+      });
+    }
+
+    initData4MeSpotlightCards();
   </script>
 </body>
 </html>
